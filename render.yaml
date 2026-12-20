@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: thermasense-ai-backend
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt && python scripts/train_models.py
+    startCommand: uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: THERMASENSE_DATA_MODE
+        value: auto
+      - key: DATABASE_URL
+        fromDatabase:
+          name: thermasense-postgis
+          property: connectionString
+      - key: CORS_ORIGINS
+        value: https://thermasense-ai.vercel.app
+
+databases:
+  - name: thermasense-postgis
+    plan: starter

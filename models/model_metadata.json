@@ -1,0 +1,144 @@
+{
+  "trained_at_utc": "2026-12-17T11:30:43.479290+00:00",
+  "model_version": "1.0.0",
+  "primary_model": "XGBoost Regressor (Gradient Boosted Trees)",
+  "baseline_model": "Ridge Regression (L2 Linear Baseline)",
+  "uncertainty_method": "XGBoost Quantile Regression (10th & 90th percentiles, 80% prediction interval)",
+  "target_variable": "Land Surface Temperature (LST \u00b0C) \u2014 distinct from 2m ambient air temperature",
+  "dataset": {
+    "rows": 8496,
+    "cities": [
+      "ahmedabad",
+      "bhopal",
+      "delhi",
+      "indore",
+      "jabalpur",
+      "mumbai",
+      "raipur"
+    ],
+    "zones_total": 118,
+    "years": [
+      2020,
+      2025
+    ],
+    "data_mode": "synthetic_demo",
+    "is_demo": true,
+    "provenance_label": "Demo Mode (City-Calibrated Synthetic Benchmark)",
+    "disclaimer": "DEMO MODE ACTIVE: Google Earth Engine credentials are not configured. Displayed temperatures, vegetation indices, and climate series are reproducible, city-calibrated synthetic benchmarks\u2014not live satellite observations. Configure GEE_PROJECT_ID and GEE_SERVICE_ACCOUNT in .env to enable live Landsat/Sentinel ingestion.",
+    "missing_value_counts": {
+      "ndvi": 121,
+      "humidity_pct": 134,
+      "solar_radiation_wm2": 149,
+      "wind_speed_ms": 131
+    }
+  },
+  "splits": {
+    "temporal_train_rows": 5664,
+    "temporal_test_rows": 2832,
+    "temporal_train_years": "2020\u20132023",
+    "temporal_test_years": "2024\u20132025",
+    "spatial_train_zones": 94,
+    "spatial_holdout_zones": 24
+  },
+  "metrics": {
+    "temporal_holdout": {
+      "xgboost": {
+        "mae": 0.279,
+        "rmse": 0.3529,
+        "r2": 0.994
+      },
+      "baseline_ridge": {
+        "mae": 0.2919,
+        "rmse": 0.372,
+        "r2": 0.9934
+      },
+      "indore_xgboost": {
+        "mae": 0.2555,
+        "rmse": 0.3183,
+        "r2": 0.9944
+      },
+      "interval_80_empirical_coverage": 0.8125,
+      "interval_80_mean_width_c": 1.353
+    },
+    "spatial_holdout": {
+      "xgboost": {
+        "mae": 0.2208,
+        "rmse": 0.2779,
+        "r2": 0.9963
+      },
+      "baseline_ridge": {
+        "mae": 0.2731,
+        "rmse": 0.351,
+        "r2": 0.994
+      }
+    }
+  },
+  "feature_importances": [
+    {
+      "feature": "lst_lag_12m",
+      "label": "Same-Month Prior Year LST (\u00b0C)",
+      "importance": 0.5707
+    },
+    {
+      "feature": "air_temp_c",
+      "label": "Ambient 2m Air Temperature (\u00b0C)",
+      "importance": 0.1874
+    },
+    {
+      "feature": "lst_lag_1m",
+      "label": "Previous Month LST (\u00b0C)",
+      "importance": 0.1005
+    },
+    {
+      "feature": "month_sin",
+      "label": "Seasonal Cycle (sin)",
+      "importance": 0.0542
+    },
+    {
+      "feature": "land_use",
+      "label": "Urban Land-Use Class",
+      "importance": 0.013
+    },
+    {
+      "feature": "thermal_lag_delta",
+      "label": "Month-over-Year LST Anomaly",
+      "importance": 0.0129
+    },
+    {
+      "feature": "ndbi",
+      "label": "Built-up Index (NDBI)",
+      "importance": 0.0121
+    },
+    {
+      "feature": "city_id",
+      "label": "City Climate Regime",
+      "importance": 0.0085
+    },
+    {
+      "feature": "elevation_m",
+      "label": "Elevation (m)",
+      "importance": 0.0067
+    },
+    {
+      "feature": "humidity_pct",
+      "label": "Relative Humidity (%)",
+      "importance": 0.0066
+    },
+    {
+      "feature": "month_cos",
+      "label": "Seasonal Cycle (cos)",
+      "importance": 0.0063
+    },
+    {
+      "feature": "vegetation_pct",
+      "label": "Vegetation Coverage (%)",
+      "importance": 0.0062
+    }
+  ],
+  "limitations": [
+    "Model predicts daytime Land Surface Temperature (LST), which is typically 4\u00b0C\u201312\u00b0C warmer than 2m ambient air temperature.",
+    "When trained in synthetic_demo mode (without GEE credentials), metrics reflect performance on city-calibrated synthetic benchmarks, not live Landsat scenes.",
+    "Extreme anomalous heatwaves beyond historical meteorological distributions widen true prediction uncertainty.",
+    "ML heat forecasts represent business-as-usual thermal trajectories and are kept strictly separate from empirical cooling intervention simulator estimates."
+  ]
+}

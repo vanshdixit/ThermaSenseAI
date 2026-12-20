@@ -1,0 +1,27 @@
+{
+  "rows": 8496,
+  "cities": [
+    "ahmedabad",
+    "bhopal",
+    "delhi",
+    "indore",
+    "jabalpur",
+    "mumbai",
+    "raipur"
+  ],
+  "zones_total": 118,
+  "years": [
+    2020,
+    2025
+  ],
+  "data_mode": "synthetic_demo",
+  "is_demo": true,
+  "provenance_label": "Demo Mode (City-Calibrated Synthetic Benchmark)",
+  "disclaimer": "DEMO MODE ACTIVE: Google Earth Engine credentials are not configured. Displayed temperatures, vegetation indices, and climate series are reproducible, city-calibrated synthetic benchmarks\u2014not live satellite observations. Configure GEE_PROJECT_ID and GEE_SERVICE_ACCOUNT in .env to enable live Landsat/Sentinel ingestion.",
+  "missing_value_counts": {
+    "ndvi": 121,
+    "humidity_pct": 134,
+    "solar_radiation_wm2": 149,
+    "wind_speed_ms": 131
+  }
+}

@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.log
+
+# Environment & Secrets
+.env
+.env.local
+backend/.env
+frontend/.env
+*.json.key
+*credentials*.json
+
+# Local caches & temporary data
+data/cache/*.tif
+data/thermasense.db
+data/thermasense.db-journal
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
